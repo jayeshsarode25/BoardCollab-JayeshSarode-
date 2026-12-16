@@ -145,14 +145,6 @@ io.on("connection", (socket) => {
   });
 });
 
-const clientIndex = path.join(clientDist, "index.html");
-app.get("*path", (request, response, next) => {
-  if (request.path.startsWith("/api/")) return next();
-  response.sendFile(clientIndex, (error) => {
-    if (error) next();
-  });
-});
-
 if (process.env.MONGODB_URI) {
   mongoose
     .connect(process.env.MONGODB_URI)
