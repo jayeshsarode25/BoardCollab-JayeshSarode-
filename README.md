@@ -1,3 +1,4 @@
+
 # BoardCollab
 
 Real-time collaborative whiteboard built with React, Vite, React Konva, Express, MongoDB, Mongoose and Socket.IO.
@@ -20,3 +21,6 @@ Every canvas element has a UUID and an integer version. The server accepts an up
 This is per-element last-write-wins version checking; it does not merge concurrent edits to the same element and is not an OT or CRDT implementation. Socket.IO room state and presence are held in process memory. The implementation has no Redis adapter or multi-process coordination, and no high-concurrency claim has been tested.
 
 Canvas socket acknowledgements are sent only after `room.save()` succeeds. Failed batches stay queued and retry with backoff. The browser retains unacknowledged upserts, deletes, and clears in tab-scoped session storage; after reconnect it authenticates again, rejoins the authorized room, reconciles by element ID/version, then replays eligible pending operations. A same-element version conflict remains pending and is surfaced in the canvas status. This client outbox survives refreshes in the same tab, but not closing that tab or clearing its session storage.
+
+# BoardCollab-JayeshSarode-
+ 09185577ebcc947122e42ea6d486357b0b3776b4
